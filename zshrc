@@ -39,3 +39,4 @@ set -o vi
 
 HISTSIZE=99999999
 SAVEHIST=99999999999999999
+export PATH="/Users/dms/.local/bin:$PATH"
