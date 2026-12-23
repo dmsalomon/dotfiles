@@ -27,10 +27,6 @@ opt.undofile    = true           -- Enable persistent undo
 
 opt.shada = "'100,<50,s10,:1000,/100,@100,h" -- Limit ShaDa file (for startup)
 
--- Enable all filetype plugins and syntax (if not enabled, for better startup)
-vim.cmd('filetype plugin indent on')
-if vim.fn.exists('syntax_on') ~= 1 then vim.cmd('syntax enable') end
-
 -- Filetypes Neovim doesn't detect on its own
 vim.filetype.add({
   filename = { Caddyfile = 'caddy' },
@@ -48,12 +44,13 @@ opt.list           = true       -- Show helpful text indicators
 opt.number         = true       -- Show line numbers
 opt.pumheight      = 10         -- Make popup menu smaller
 opt.ruler          = false      -- Don't show cursor coordinates
-opt.shortmess      = 'CFOSWaco' -- Disable some built-in completion messages
+opt.shortmess      = 'CFOSWacou'-- Disable some built-in completion messages
 opt.showmode       = false      -- Don't show mode in command line
 opt.signcolumn     = 'yes'      -- Always show signcolumn (less flicker)
 opt.splitbelow     = true       -- Horizontal splits will be below
 opt.splitkeep      = 'screen'   -- Reduce scroll during window split
 opt.splitright     = true       -- Vertical splits will be to the right
+opt.updatetime     = 200        -- Ensure fast `current_line` diagnostic renders
 opt.winborder      = 'single'   -- Use border in floating windows
 opt.wrap           = false      -- Don't visually wrap lines (toggle with \w)
 opt.hlsearch       = false
