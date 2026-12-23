@@ -31,6 +31,12 @@ opt.shada = "'100,<50,s10,:1000,/100,@100,h" -- Limit ShaDa file (for startup)
 vim.cmd('filetype plugin indent on')
 if vim.fn.exists('syntax_on') ~= 1 then vim.cmd('syntax enable') end
 
+-- Filetypes Neovim doesn't detect on its own
+vim.filetype.add({
+  filename = { Caddyfile = 'caddy' },
+  pattern = { ['.*%.caddyfile'] = 'caddy', ['Caddyfile%..*'] = 'caddy' },
+})
+
 
 -- UI =========================================================================
 opt.breakindent    = true       -- Indent wrapped lines to match line start

@@ -53,7 +53,7 @@ now_if_args(function()
   -- After changing this, restart Neovim once to install necessary parsers. Wait
   -- for the installation to finish before opening a file for added language(s).
   local languages = {
-    'awk', 'bash', 'c', 'c3', 'cooklang', 'cpp', 'css', 'diff', 'dockerfile', 'go', 'git_config',
+    'awk', 'bash', 'c', 'c3', 'caddy', 'cooklang', 'cpp', 'css', 'diff', 'dockerfile', 'go', 'git_config',
     'git_rebase', 'gitattributes', 'gitcommit', 'haskell',
     'html', 'java', 'javadoc', 'javascript', 'json', 'latex', 'lua', 'markdown', 'printf', 'ruby', 'rust',
     'python', 'ssh_config', 'starlark', 'sxhkdrc', 'vimdoc', 'xml', 'yaml', 'zig', 'zsh',

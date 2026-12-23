@@ -274,7 +274,7 @@ nmap_leader('sw', '<Cmd>lua MiniSessions.write()<CR>',          'Write current')
 nmap_leader('tT', '<Cmd>horizontal term<CR>', 'Terminal (horizontal)')
 nmap_leader('tt', '<Cmd>vertical term<CR>',   'Terminal (vertical)')
 
-map('t', '<esc>', '<c-\\><c-n>', { desc = "Go to normal mode"} )
+map('t', '<esc>', '<c-\\><c-n>', { desc = "Go to normal mode" })
 
 -- v is for 'Visits'. Common usage:
 -- - `<Leader>vv` - add    "core" label to current file.
@@ -294,4 +294,15 @@ nmap_leader('vv', '<Cmd>lua MiniVisits.add_label("core")<CR>',    'Add "core" la
 nmap_leader('vV', '<Cmd>lua MiniVisits.remove_label("core")<CR>', 'Remove "core" label')
 nmap_leader('vl', '<Cmd>lua MiniVisits.add_label()<CR>',          'Add label')
 nmap_leader('vL', '<Cmd>lua MiniVisits.remove_label()<CR>',       'Remove label')
+
+local todo_jump_map = function(lhs, dir, desc)
+  vim.keymap.set({ 'n', 'x', 'o' }, lhs, function()
+    _G.todo_jump(dir)
+  end, { desc = desc })
+end
+
+todo_jump_map('[T', 'first',    'TODO first')
+todo_jump_map('[t', 'backward', 'TODO previous')
+todo_jump_map(']t', 'forward',  'TODO next')
+todo_jump_map(']T', 'last',     'TODO last')
 -- stylua: ignore end
